@@ -1,0 +1,73 @@
+﻿<UserControl x:Class="FlowDesigner.Controls.NodeControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:FlowDesigner.Controls"
+             xmlns:models="clr-namespace:FlowDesigner.Models"
+             mc:Ignorable="d" 
+             d:DesignHeight="35" d:DesignWidth="120"
+             Width="{Binding NodeData.Width}" Height="{Binding NodeData.Height}">
+    <UserControl.Resources>
+        <!-- 端口类型转可见性转换器 -->
+        <local:PortTypeToVisibilityConverter x:Key="PortTypeConverter" />
+        <!-- 节点状态样式 -->
+        <Style TargetType="Border">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding NodeData.State}" Value="{x:Static models:NodeState.Running}">
+                    <Setter Property="Background" Value="#FFE6F7FF" />
+                    <Setter Property="BorderBrush" Value="#FF1890FF" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding NodeData.State}" Value="{x:Static models:NodeState.Completed}">
+                    <Setter Property="Background" Value="#FFF0FFF0" />
+                    <Setter Property="BorderBrush" Value="#FF52C41A" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding NodeData.State}" Value="{x:Static models:NodeState.Error}">
+                    <Setter Property="Background" Value="#FFFDF0F0" />
+                    <Setter Property="BorderBrush" Value="#FFF5222D" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="White" BorderBrush="Gray" BorderThickness="1" CornerRadius="3" 
+            ToolTip="{Binding NodeData.Message}">
+        <Grid>
+            <!-- 输入端口 -->
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2,0">
+                <ItemsControl ItemsSource="{Binding NodeData.Ports}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Ellipse Width="{Binding Width}" Height="{Binding Height}" 
+                                     Fill="{Binding Fill}" Stroke="Black" 
+                                     StrokeThickness="{Binding StrokeThickness}"
+                                     Margin="1" 
+                                     Visibility="{Binding PortType, Converter={StaticResource PortTypeConverter}, ConverterParameter=Input}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <!-- 节点内容 -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="{Binding NodeData.Icon}" Margin="0 0 4 0" />
+                <TextBlock Text="{Binding NodeData.Name}" VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- 输出端口 -->
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,2,0">
+                <ItemsControl ItemsSource="{Binding NodeData.Ports}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Ellipse Width="{Binding Width}" Height="{Binding Height}" 
+                                     Fill="{Binding Fill}" Stroke="Black" 
+                                     StrokeThickness="{Binding StrokeThickness}"
+                                     Margin="1"
+                                     Visibility="{Binding PortType, Converter={StaticResource PortTypeConverter}, ConverterParameter=Output}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

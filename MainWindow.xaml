@@ -1,0 +1,49 @@
+﻿<Window x:Class="FlowDesigner.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FlowDesigner"
+        xmlns:controls="clr-namespace:FlowDesigner.Controls"
+        mc:Ignorable="d"
+        Title="WPF流程图设计器" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- 顶部工具栏 -->
+        <ToolBar DockPanel.Dock="Top" Height="40">
+            <Button Content="新建节点" Click="NewNode_Click" Width="80" Margin="2" />
+            <Button Content="执行流程" Click="ExecuteFlow_Click" Width="80" Margin="2" />
+            <Separator Margin="2"/>
+            <Button Content="保存流程" Click="SaveFlow_Click" Width="80" Margin="2" />
+            <Button Content="加载流程" Click="LoadFlow_Click" Width="80" Margin="2" />
+            <Button Content="清空画布" Click="ClearCanvas_Click" Width="80" Margin="2" />
+            <TextBlock Text="→ 右键节点可创建连线 | 左键拖拽移动节点" Margin="20 0 0 0" VerticalAlignment="Center" Foreground="Gray"/>
+        </ToolBar>
+
+        <!-- 左侧节点库 -->
+        <StackPanel DockPanel.Dock="Left" Width="160" Background="#E8E8E8" Padding="5">
+            <TextBlock Text="节点库" FontWeight="Bold" Margin="0 5 0 5" FontSize="14"/>
+            <ListBox x:Name="lbNodeLibrary" Margin="0 5 0 0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" Padding="5 3" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <EventSetter Event="MouseLeftButtonDown" Handler="NodeLibraryItem_MouseDown"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+                <sys:String>输入节点</sys:String>
+                <sys:String>处理节点A</sys:String>
+                <sys:String>处理节点B</sys:String>
+                <sys:String>输出节点</sys:String>
+            </ListBox>
+        </StackPanel>
+
+        <!-- 主画布 -->
+        <controls:DiagramCanvas x:Name="diagramCanvas" />
+    </DockPanel>
+</Window>

@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="FlowDesigner.Controls.LinkControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="100" d:DesignWidth="200">
+    <Canvas>
+        <!-- 贝塞尔连线 -->
+        <Path Stroke="{Binding LinkData.Stroke}" StrokeThickness="2">
+            <Path.Data>
+                <PathGeometry>
+                    <PathFigure StartPoint="{Binding StartPoint}">
+                        <BezierSegment Point1="{Binding Point1}" 
+                                       Point2="{Binding Point2}" 
+                                       Point3="{Binding EndPoint}" />
+                    </PathFigure>
+                </PathGeometry>
+            </Path.Data>
+        </Path>
+        <!-- 连线名称 -->
+        <TextBlock Text="{Binding LinkData.Name}" 
+                   FontSize="{Binding LinkData.FontSize}"
+                   Canvas.Left="{Binding TextPosition.X}"
+                   Canvas.Top="{Binding TextPosition.Y}"
+                   Background="White" Padding="2" Opacity="0.8"/>
+    </Canvas>
+</UserControl>
